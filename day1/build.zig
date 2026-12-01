@@ -1,0 +1,34 @@
+const std = @import("std");
+
+pub fn build(b: *std.Build) void {
+    const target = b.standardTargetOptions(.{});
+
+    const p1 = b.addExecutable(.{
+        .name = "AoC day 1 part 1",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/p1.zig"),
+            .optimize = .debug,
+            .target = target,
+        }),
+    });
+
+    const p2 = b.addExecutable(.{
+        .name = "AoC day 1 part 2",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/p2.zig"),
+            .optimize = .debug,
+            .target = target,
+        }),
+    });
+
+    b.installArtifact(p1);
+    b.installArtifact(p2);
+
+    const p1_step = b.step("p1", "Run part 1");
+    const p1_run = b.addRunArtifact(p1);
+    p1_step.dependOn(&p1_run.step);
+
+    const p2_step = b.step("p2", "Run part 1");
+    const p2_run = b.addRunArtifact(p2);
+    p2_step.dependOn(&p2_run.step);
+}
