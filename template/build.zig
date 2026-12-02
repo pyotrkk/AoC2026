@@ -30,7 +30,7 @@ pub fn build(b: *std.Build) void {
     const p1_run = b.addRunArtifact(p1);
     p1_step.dependOn(&p1_run.step);
 
-    const p2_step = b.step("p2", "Run part 1");
+    const p2_step = b.step("p2", "Run part 2");
     const p2_run = b.addRunArtifact(p2);
     p2_step.dependOn(&p2_run.step);
 }
